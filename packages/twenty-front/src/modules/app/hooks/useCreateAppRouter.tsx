@@ -13,6 +13,7 @@ import {
   createRoutesFromElements,
   Route,
 } from 'react-router-dom';
+import { REACT_APP_SERVER_BASE_PATH } from '~/config';
 import { Authorize } from '~/pages/auth/Authorize';
 import { PasswordReset } from '~/pages/auth/PasswordReset';
 import { SignInUp } from '~/pages/auth/SignInUp';
@@ -79,4 +80,7 @@ export const useCreateAppRouter = (
         </Route>
       </Route>,
     ),
+    {
+      basename: REACT_APP_SERVER_BASE_PATH || undefined,
+    },
   );

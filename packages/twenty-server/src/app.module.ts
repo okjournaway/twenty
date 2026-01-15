@@ -35,6 +35,7 @@ import { ModulesModule } from 'src/modules/modules.module';
 import { ClickHouseModule } from './database/clickHouse/clickHouse.module';
 import { CoreEngineModule } from './engine/core-modules/core-engine.module';
 import { I18nModule } from './engine/core-modules/i18n/i18n.module';
+import { getServerBasePath } from './utils/get-server-base-path';
 
 // TODO: Remove this middleware when all the rest endpoints are migrated to TwentyORM
 const MIGRATED_REST_METHODS = [
@@ -84,6 +85,7 @@ export class AppModule {
   private static getConditionalModules(): DynamicModule[] {
     const modules: DynamicModule[] = [];
     const frontPath = join(__dirname, 'front');
+    const serverBasePath = getServerBasePath(process.env.SERVER_URL);
 
     // NestJS DevTools - can be useful for debugging and profiling
     /* if (process.env.NODE_ENV === NodeEnvironment.DEVELOPMENT) {
@@ -98,6 +100,7 @@ export class AppModule {
       modules.push(
         ServeStaticModule.forRoot({
           rootPath: frontPath,
+          ...(serverBasePath ? { serveRoot: serverBasePath } : {}),
         }),
       );
     }
@@ -115,18 +118,29 @@ export class AppModule {
   }
 
   configure(consumer: MiddlewareConsumer) {
-    consumer
-      .apply(GraphQLHydrateRequestFromTokenMiddleware)
-      .forRoutes({ path: 'graphql', method: RequestMethod.ALL });
+    const serverBasePath = getServerBasePath(process.env.SERVER_URL);
+    const basePathPrefix = serverBasePath
+      ? serverBasePath.replace(/^\//, '') + '/'
+      : '';
 
     consumer
       .apply(GraphQLHydrateRequestFromTokenMiddleware)
-      .forRoutes({ path: 'metadata', method: RequestMethod.ALL });
+      .forRoutes({
+        path: `${basePathPrefix}graphql`,
+        method: RequestMethod.ALL,
+      });
+
+    consumer
+      .apply(GraphQLHydrateRequestFromTokenMiddleware)
+      .forRoutes({
+        path: `${basePathPrefix}metadata`,
+        method: RequestMethod.ALL,
+      });
 
     for (const method of MIGRATED_REST_METHODS) {
       consumer
         .apply(RestCoreMiddleware)
-        .forRoutes({ path: 'rest/*path', method });
+        .forRoutes({ path: `${basePathPrefix}rest/*path`, method });
     }
   }
 }
