@@ -21,7 +21,6 @@ import './instrument';
 
 import { settings } from './engine/constants/settings';
 import { generateFrontConfig } from './utils/generate-front-config';
-import { getServerBasePath } from './utils/get-server-base-path';
 
 const bootstrap = async () => {
   setPgDateTypeParser();
@@ -42,14 +41,6 @@ const bootstrap = async () => {
   });
   const logger = app.get(LoggerService);
   const twentyConfigService = app.get(TwentyConfigService);
-  const serverBasePath = getServerBasePath(
-    twentyConfigService.get('SERVER_URL'),
-  );
-  const serverBasePathPrefix = serverBasePath?.replace(/^\//, '');
-
-  if (serverBasePathPrefix) {
-    app.setGlobalPrefix(serverBasePathPrefix);
-  }
 
   app.use(session(getSessionStorageOptions(twentyConfigService)));
 
@@ -69,7 +60,7 @@ const bootstrap = async () => {
 
   // Graphql file upload
   app.use(
-    `${serverBasePath ?? ''}/graphql`,
+    '/graphql',
     graphqlUploadExpress({
       maxFieldSize: bytes(settings.storage.maxFileSize),
       maxFiles: 10,
@@ -77,7 +68,7 @@ const bootstrap = async () => {
   );
 
   app.use(
-    `${serverBasePath ?? ''}/metadata`,
+    '/metadata',
     graphqlUploadExpress({
       maxFieldSize: bytes(settings.storage.maxFileSize),
       maxFiles: 10,
