@@ -21,3 +21,17 @@ export const REACT_APP_SERVER_BASE_URL =
   window._env_?.REACT_APP_SERVER_BASE_URL ||
   process.env.REACT_APP_SERVER_BASE_URL ||
   getDefaultUrl();
+
+const getBasePathFromUrl = (serverUrl: string) => {
+  try {
+    const { pathname } = new URL(serverUrl);
+    const trimmed = pathname.replace(/\/+$/, '');
+    return trimmed === '/' ? '' : trimmed;
+  } catch {
+    return '';
+  }
+};
+
+export const REACT_APP_BASE_PATH = getBasePathFromUrl(
+  REACT_APP_SERVER_BASE_URL,
+);

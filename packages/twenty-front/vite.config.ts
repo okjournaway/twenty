@@ -17,6 +17,17 @@ import svgr from 'vite-plugin-svgr';
 import tsconfigPaths from 'vite-tsconfig-paths';
 type Checkers = Parameters<typeof checker>[0];
 
+const getBasePathFromServerUrl = (serverUrl?: string) => {
+  if (!serverUrl) return '';
+  try {
+    const { pathname } = new URL(serverUrl);
+    const trimmed = pathname.replace(/\/+$/, '');
+    return trimmed === '/' ? '' : trimmed;
+  } catch {
+    return '';
+  }
+};
+
 export default defineConfig(({ command, mode }) => {
   const env = loadEnv(mode, __dirname, '');
 
@@ -36,6 +47,8 @@ export default defineConfig(({ command, mode }) => {
     : 3001;
 
   const isBuildCommand = command === 'build';
+  const basePath = getBasePathFromServerUrl(REACT_APP_SERVER_BASE_URL);
+  const base = basePath ? `${basePath}/` : '/';
 
   const tsConfigPath = isBuildCommand
     ? path.resolve(__dirname, './tsconfig.build.json')
@@ -71,6 +84,7 @@ export default defineConfig(({ command, mode }) => {
   return {
     root: __dirname,
     cacheDir: '../../node_modules/.vite/packages/twenty-front',
+    base,
 
     server: {
       port: port,

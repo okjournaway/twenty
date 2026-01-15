@@ -93,6 +93,8 @@ export class GraphQLConfigService
     const config: YogaDriverConfig = {
       autoSchemaFile: true,
       include: [CoreEngineModule],
+      path: '/graphql',
+      useGlobalPrefix: true,
       buildSchemaOptions: {
         orphanedTypes: [
           ApiConfig,

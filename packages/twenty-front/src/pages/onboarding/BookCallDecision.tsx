@@ -7,6 +7,7 @@ import { Trans, useLingui } from '@lingui/react/macro';
 import { Link } from 'react-router-dom';
 import { AppPath } from 'twenty-shared/types';
 import { LightButton, MainButton } from 'twenty-ui/input';
+import { REACT_APP_BASE_PATH } from '~/config';
 import { useSkipBookOnboardingStepMutation } from '~/generated-metadata/graphql';
 
 const StyledCoverImage = styled.img`
@@ -43,6 +44,7 @@ export const BookCallDecision = () => {
   const { t } = useLingui();
   const setNextOnboardingStatus = useSetNextOnboardingStatus();
   const [skipBookOnboardingStepMutation] = useSkipBookOnboardingStepMutation();
+  const assetBasePath = REACT_APP_BASE_PATH || '';
 
   const handleFinish = async () => {
     await skipBookOnboardingStepMutation();
@@ -62,7 +64,9 @@ export const BookCallDecision = () => {
           </Trans>
         </SubTitle>
       </StyledTitleContainer>
-      <StyledCoverImage src="/images/placeholders/onboarding-covers/onboarding-book-call-decision-cover.png" />
+      <StyledCoverImage
+        src={`${assetBasePath}/images/placeholders/onboarding-covers/onboarding-book-call-decision-cover.png`}
+      />
       <StyledButtonContainer>
         <StyledLink to={AppPath.BookCall}>
           <MainButton title={t`Book onboarding`} width={198} />

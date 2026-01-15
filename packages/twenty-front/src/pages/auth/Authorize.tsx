@@ -8,6 +8,7 @@ import { Trans, useLingui } from '@lingui/react/macro';
 import { isDefined } from 'twenty-shared/utils';
 import { MainButton } from 'twenty-ui/input';
 import { UndecoratedLink } from 'twenty-ui/navigation';
+import { REACT_APP_BASE_PATH } from '~/config';
 import { useAuthorizeAppMutation } from '~/generated-metadata/graphql';
 import { useNavigateApp } from '~/hooks/useNavigateApp';
 
@@ -58,6 +59,7 @@ const StyledButtonContainer = styled.div`
 `;
 export const Authorize = () => {
   const { t } = useLingui();
+  const assetBasePath = REACT_APP_BASE_PATH || '';
   const navigate = useNavigateApp();
   const [searchParam] = useSearchParams();
   const { redirect } = useRedirect();
@@ -66,7 +68,7 @@ export const Authorize = () => {
     {
       id: 'chrome',
       name: 'Chrome Extension',
-      logo: 'images/integrations/chrome-icon.svg',
+      logo: `${assetBasePath}/images/integrations/chrome-icon.svg`,
     },
   ]);
   const [app, setApp] = useState<App>();
@@ -108,13 +110,13 @@ export const Authorize = () => {
       <StyledCardWrapper>
         <StyledAppsContainer>
           <img
-            src="/images/integrations/twenty-logo.svg"
+            src={`${assetBasePath}/images/integrations/twenty-logo.svg`}
             alt="twenty-icon"
             height={40}
             width={40}
           />
           <img
-            src="/images/integrations/link-apps.svg"
+            src={`${assetBasePath}/images/integrations/link-apps.svg`}
             alt="link-icon"
             height={60}
             width={60}

@@ -31,6 +31,7 @@ export const metadataModuleFactory = async (
       return renderApolloPlayground({ path: 'metadata' });
     },
     resolvers: { JSON: GraphQLJSON },
+    useGlobalPrefix: true,
     plugins: [
       useGraphQLErrorHandlerHook({
         metricsService: metricsService,

@@ -3,6 +3,7 @@ import styled from '@emotion/styled';
 import { t } from '@lingui/core/macro';
 import { motion } from 'framer-motion';
 import { IconReload } from 'twenty-ui/display';
+import { REACT_APP_BASE_PATH } from '~/config';
 import { THEME_DARK } from 'twenty-ui/theme';
 
 type AppRootErrorFallbackProps = AppErrorDisplayProps;
@@ -102,17 +103,19 @@ export const AppRootErrorFallback = ({
   resetErrorBoundary,
   title = t`Sorry, something went wrong`,
 }: AppRootErrorFallbackProps) => {
+  const assetBasePath = REACT_APP_BASE_PATH || '';
+
   return (
     <StyledContainer>
       <StyledPanel>
         <StyledEmptyContainer>
           <StyledImageContainer>
             <StyledBackgroundImage
-              src="/images/placeholders/background/error_index_bg.png"
+              src={`${assetBasePath}/images/placeholders/background/error_index_bg.png`}
               alt={t`Background`}
             />
             <StyledInnerImage
-              src="/images/placeholders/moving-image/error_index.png"
+              src={`${assetBasePath}/images/placeholders/moving-image/error_index.png`}
               alt={t`Error illustration`}
             />
           </StyledImageContainer>
